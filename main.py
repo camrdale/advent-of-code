@@ -106,8 +106,8 @@ def run_all(only_year: int|None = None):
 
 
 if __name__ == '__main__':
-    run_today(year=2025)
-    # run_day(2025, 1)
-    # run_all(only_year=2025)
+    run_today(year=2026)
+    # run_day(2026, 1)
+    # run_all(only_year=2026)
     log.set_log_level(log.INFO)
-    # run_part(2025, 2, 2)
+    # run_part(2026, 1, 2)
