@@ -1,3 +1,4 @@
+from collections import defaultdict
 from collections.abc import Hashable
 from typing import TypeVar
 
@@ -65,3 +66,12 @@ class DisjointSet[T]:
     def sizes(self) -> list[int]:
         """Returns the sizes of all the disjoint sets."""
         return [node.size for node in self.nodes.values() if node.parent == node]
+
+    def sets(self) -> list[set[T]]:
+        """Returns a list of all the sets."""
+        result: dict[DisjointSetNode, set[T]] = defaultdict(set)
+        for node in self.nodes:
+            root = self.find(node)
+            result[root].add(node)
+        return list(result.values())
+    
